@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monoflowers — საჩუქრის კოდები</title>
+<meta name="claude:search" content="Password-protected admin panel for checking discount gift codes issued by a flower shop game. The owner types a code to see whether it is genuine and unused, marks it as redeemed with a note, and browses a searchable list of redeemed codes with totals by discount. Clean pink and white tool layout, like a coupon or voucher validator. Georgian language interface.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3f6,#140a12);--card:light-dark(#ffffff,#24121f);--soft:light-dark(#fbe7ec,#331a2c);--ink:light-dark(#2b1226,#fdeef3);--mute:light-dark(#86677a,#b99bab);--acc:#e8335a;--acc2:#ff7a59;--ok:light-dark(#14915f,#4fd39a);--warn:light-dark(#b86e00,#f2a516);--line:light-dark(rgba(43,18,38,.09),rgba(255,255,255,.09))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.1;font-weight:900}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input{font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:48px;padding:0 14px;width:100%}
+.wrapx{max-width:900px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:linear-gradient(110deg,var(--acc),var(--acc2));color:#fff;padding:28px 0 80px}
+.top h1{font-size:clamp(28px,6vw,44px)}
+.top p{margin:6px 0 0;opacity:.9}
+#conn{font-size:13px;opacity:.85;margin-top:10px}
+.check{margin-top:-56px;background:var(--card);border-radius:28px;padding:20px;box-shadow:0 16px 40px rgba(150,30,70,.15)}
+.check label{font-weight:700;display:block;margin-bottom:8px}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#code{font:800 22px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;min-height:56px}
+#go{background:var(--ink);color:var(--card);min-height:56px}
+#res{margin-top:14px}
+.r{border-radius:20px;padding:16px;display:grid;gap:8px}
+.r b{font-size:22px;font-weight:900}
+.r.ok{background:light-dark(#e6f7ee,#14301f)}.r.ok b{color:var(--ok)}
+.r.used{background:light-dark(#fff3dc,#33270f)}.r.used b{color:var(--warn)}
+.r.bad{background:light-dark(#ffe6ec,#3a1420)}.r.bad b{color:var(--acc)}
+.r .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.r .mark{background:var(--ok);color:#fff}
+.r small{color:var(--mute)}
+</style>
+<div class="top"><div class="wrapx">
+  <h1>საჩუქრის კოდები</h1>
+  <p>Monoflowers · „ყვავილების დუქნის" ფასდაკლებების შემოწმება</p>
+  <div id="conn"></div><button id="out" type="button">გასვლა</button>
+</div></div>
+<div class="wrapx">
+  <section class="check">
+    <label for="code">კლიენტის კოდი</label>
+    <form class="cr" id="f">
+      <input id="code" autocomplete="off" spellcheck="false" placeholder="MONO10-ABCDEFG">
+      <button id="go">შემოწმება</button>
+    </form>
+    <div id="res" aria-live="polite"></div>
+  </section>
+</div>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st{background:var(--card);border-radius:20px;padding:14px;border:1px solid var(--line)}
+.st b{display:block;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
+.st span{color:var(--mute);font-size:14px}
+.lh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.lh h2{font-size:22px;flex:1}
+.lh input{max-width:280px;min-height:44px}
+#list{display:grid;gap:8px;padding-bottom:40px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.pc{background:var(--soft);color:var(--acc);font-weight:900;border-radius:12px;padding:6px 10px;grid-row:1/3}
+.it code{font:800 15px ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.it small{grid-column:2;color:var(--mute);font-size:13px}
+.it button{grid-row:1/3;grid-column:3;background:transparent;color:var(--mute);font-size:13px;padding:0 10px;border:1px solid var(--line)}
+.empty{color:var(--mute);text-align:center;padding:28px;background:var(--card);border-radius:20px;border:1px dashed var(--line)}
+</style>
+<style>
+#login{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:16px;z-index:9}
+#login[hidden]{display:none}
+#login form{background:var(--card);border-radius:28px;padding:24px;max-width:380px;width:100%;display:grid;gap:12px;box-shadow:0 16px 40px rgba(150,30,70,.15)}
+#login h2{font-size:26px}
+#login button{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;min-height:50px}
+#lerr{color:var(--acc);font-size:14px;min-height:20px}
+.tabs{display:flex;gap:6px;background:var(--soft);border-radius:999px;padding:4px}
+.tabs button{background:transparent;min-height:38px;font-size:14px;padding:0 14px}
+.tabs button[aria-pressed=true]{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.it .stt{font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:6px}
+.stt.u{background:light-dark(#fff3dc,#33270f);color:var(--warn)}.stt.n{background:light-dark(#e6f7ee,#14301f);color:var(--ok)}
+#out{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);min-height:36px;font-size:13px;margin-top:10px}
+</style>
+<div id="login"><form id="lf"><h2>ადმინ პანელი</h2><span style="color:var(--mute)">Monoflowers · საჩუქრის კოდები</span><input type="password" id="pw" placeholder="პაროლი" autocomplete="current-password" aria-label="პაროლი"><button>შესვლა</button><div id="lerr"></div></form></div>
+<div class="wrapx">
+  <div class="stats" id="stats"></div>
+  <div class="lh"><h2>კოდები</h2><div class="tabs" id="tabs"><button data-t="all" aria-pressed="true">ყველა</button><button data-t="new" aria-pressed="false">აქტიური</button><button data-t="used" aria-pressed="false">გამოყენებული</button></div><input id="q" placeholder="ძებნა: კოდი ან შენიშვნა" aria-label="ძებნა"></div>
+  <div id="list"><div class="empty">იტვირთება…</div></div>
+</div>
+
+<script>
+{
+const PCTS=[5,10,15];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=c=>c.toUpperCase().replace(/\s+/g,'').replace(/^M0N0|^MON0|^M0NO/,'MONO').replace(/^MONO(5|10|15)(?!-)/,'MONO$1-');
+const fmt=iso=>{try{return new Date(iso).toLocaleString('ka-GE',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return iso}};
+let pw='',rows=[],tab='all',cur=null;
+try{pw=sessionStorage.getItem('mf-admin')||''}catch(e){}
+
+async function api(path,body){
+  const r=await fetch('/api/admin/'+path,{method:body?'POST':'GET',headers:{'Authorization':'Bearer '+pw,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  if(r.status===401){logout('პაროლი არასწორია');throw new Error('401')}
+  if(r.status===503){logout('სერვერზე ADMIN_PASSWORD არ არის დაყენებული');throw new Error('503')}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok&&r.status!==409)throw Object.assign(new Error('http'),{status:r.status,j});
+  return j;
+}
+function logout(msg){pw='';try{sessionStorage.removeItem('mf-admin')}catch(e){};$('login').hidden=false;$('lerr').textContent=msg||'';$('pw').focus()}
+function res(cls,html){$('res').innerHTML=`<div class="r ${cls}">${html}</div>`}
+
+async function check(){
+  const c=norm($('code').value);$('code').value=c;cur=null;
+  if(!c)return $('res').innerHTML='';
+  res('ok','<span>ვამოწმებ…</span>');
+  try{
+    const d=await api('check',{code:c});
+    if(d.status==='unknown')return res('bad','<b>ასეთი კოდი არ გაცემულა</b><span>ეს კოდი თამაშს არ გაუცია — ყალბია ან შეცდომით არის აკრეფილი.</span>');
+    if(d.status==='redeemed')return res('used',`<b>უკვე გამოყენებულია · ${esc(d.pct)}%</b><span>${esc(fmt(d.redeemedAt))}${d.note?' · '+esc(d.note):''}</span><small>გაცემულია ${esc(fmt(d.issuedAt))}. ფასდაკლება მეორედ არ ეკუთვნის.</small>`);
+    cur=d.code;
+    res('ok',`<b>ნამდვილია და გამოუყენებელი · ${esc(d.pct)}% ფასდაკლება</b><span>გაცემულია ${esc(fmt(d.issuedAt))}. გამოყენებისას მონიშნე.</span><div class="row"><input id="note" placeholder="შენიშვნა: კლიენტი, ტელეფონი ან შეკვეთა"><button class="mark" id="mark">გამოყენებულად მონიშვნა</button></div>`);
+    $('mark').onclick=mark;
+  }catch(e){if(e.message!=='401'&&e.message!=='503')res('bad','<b>სერვერთან კავშირი ვერ მოხერხდა</b><span>სცადე თავიდან.</span>')}
+}
+async function mark(){
+  if(!cur)return;const b=$('mark');b.disabled=true;b.textContent='ინახება…';
+  try{
+    const d=await api('redeem',{code:cur,note:($('note').value||'').trim()});
+    res('used',`<b>მონიშნულია · ${esc(d.pct)}%</b><span>კოდი ${esc(d.code)} ახლა გამოყენებულად ითვლება.</span>`);
+    cur=null;$('code').value='';$('code').focus();load();
+  }catch(e){b.disabled=false;b.textContent='გამოყენებულად მონიშვნა'}
+}
+async function undo(code,b){
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='დარწმუნებული ხარ?';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='გაუქმება'}},3000);return}
+  try{await api('unredeem',{code});load()}catch(e){}
+}
+function draw(){
+  const used=rows.filter(r=>r.redeemedAt);
+  $('stats').innerHTML=`<div class="st"><b>${rows.length}</b><span>გაცემული კოდი</span></div><div class="st"><b>${used.length}</b><span>გამოყენებული</span></div>`+[10,15].map(p=>`<div class="st"><b>${rows.filter(r=>r.pct===p).length}</b><span>${p}% კოდი</span></div>`).join('');
+  const q=$('q').value.trim().toUpperCase();
+  const list=rows.filter(r=>(tab==='all'||(tab==='used')===!!r.redeemedAt)&&(!q||r.code.includes(q)||String(r.note||'').toUpperCase().includes(q)));
+  $('list').innerHTML=list.length?list.map(r=>`<div class="it"><span class="pc">${esc(r.pct)}%</span><code>${esc(r.code)}<span class="stt ${r.redeemedAt?'u':'n'}">${r.redeemedAt?'გამოყენებული':'აქტიური'}</span></code><small>${r.redeemedAt?'გამოყენდა '+esc(fmt(r.redeemedAt))+(r.note?' · '+esc(r.note):''):'გაიცა '+esc(fmt(r.issuedAt))}</small>${r.redeemedAt?`<button data-del="${esc(r.code)}">გაუქმება</button>`:'<span></span>'}</div>`).join(''):`<div class="empty">${rows.length?'ვერაფერი მოიძებნა':'ჯერ არცერთი კოდი არ გაცემულა'}</div>`;
+}
+async function load(){
+  try{const d=await api('codes');rows=d.codes||[];$('conn').textContent='განახლდა '+new Date().toLocaleTimeString('ka-GE',{hour:'2-digit',minute:'2-digit'});draw()}
+  catch(e){if(e.message!=='401'&&e.message!=='503')$('conn').textContent='სერვერთან კავშირი ვერ მოხერხდა'}
+}
+$('lf').addEventListener('submit',async e=>{e.preventDefault();pw=$('pw').value;$('lerr').textContent='';
+  try{await api('codes');try{sessionStorage.setItem('mf-admin',pw)}catch(x){};$('login').hidden=true;$('pw').value='';load()}catch(x){if(x.message!=='401'&&x.message!=='503')$('lerr').textContent='სერვერთან კავშირი ვერ მოხერხდა'}});
+$('out').onclick=()=>logout('');
+$('f').addEventListener('submit',e=>{e.preventDefault();check()});
+$('q').addEventListener('input',draw);
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)undo(b.dataset.del,b)});
+if(pw){$('login').hidden=true;load()}else $('pw').focus();
+setInterval(()=>{if(pw&&!document.hidden)load()},30000);
+}
+</script>
+</body>
+</html>

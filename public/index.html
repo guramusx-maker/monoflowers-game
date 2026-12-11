@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ყვავილების დუქანი</title>
+<meta name="claude:search" content="A multi-day arcade game set in a flower shop: customers arrive asking for bouquets with specific flowers, wrapping paper and ribbon, and the player builds them before patience runs out. Each day has a money goal, flower stock must be restocked, hurried and VIP customers appear, new flowers unlock, and earnings buy shop upgrades between days. Modern glassy look with a striped shop awning, shaded flower sprites in buckets, a patience ring around the customer and petal bursts, like an order-rush cooking game. Surviving enough days unlocks a real discount code for the Monoflowers florist, shown on a gift card with copy and WhatsApp buttons. Georgian language interface.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff1f4,#140a12);--bg2:light-dark(#ffd6e0,#2c1026);--card:light-dark(rgba(255,255,255,.74),rgba(44,22,38,.74));--solid:light-dark(#ffffff,#22101d);--soft:light-dark(#fbe7ec,#331a2c);--ink:light-dark(#2b1226,#fdeef3);--mute:light-dark(#8a6a7c,#b99bab);--acc:#e8335a;--acc2:#ff7a59;--leaf:light-dark(#14915f,#4fd39a);--gold:#f2a516;--line:light-dark(rgba(43,18,38,.08),rgba(255,255,255,.08));--sh:0 1px 2px rgba(60,10,40,.06),0 10px 30px light-dark(rgba(150,30,70,.12),rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 "Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;background:radial-gradient(60vw 50vw at 0% 0%,var(--bg2),transparent 70%),radial-gradient(50vw 50vw at 100% 30%,light-dark(#ffe3cf,#2a1430),transparent 70%),var(--bg);background-attachment:fixed}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:900;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:16px;min-height:44px;transition:transform .12s,box-shadow .2s,background .2s}
+button:active:not(:disabled){transform:scale(.96)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.glass{background:var(--card);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);box-shadow:var(--sh)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <radialGradient id="gRose" cx=".35" cy=".3"><stop offset="0" stop-color="#ff8a9c"/><stop offset=".6" stop-color="#e2243f"/><stop offset="1" stop-color="#9e0f27"/></radialGradient>
+  <linearGradient id="gTulip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f08c00"/></linearGradient>
+  <radialGradient id="gDaisy" cx=".5" cy=".2"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6def0"/></radialGradient>
+  <linearGradient id="gLav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7b0ff"/><stop offset="1" stop-color="#6b45c2"/></linearGradient>
+  <radialGradient id="gCarn" cx=".4" cy=".35"><stop offset="0" stop-color="#ffd0e0"/><stop offset=".7" stop-color="#f2689a"/><stop offset="1" stop-color="#c93a72"/></radialGradient>
+  <linearGradient id="gSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#f0a000"/></linearGradient>
+  <radialGradient id="gSunC" cx=".4" cy=".35"><stop offset="0" stop-color="#9a6030"/><stop offset="1" stop-color="#3d200b"/></radialGradient>
+  <linearGradient id="gOrch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c6ff"/><stop offset="1" stop-color="#b14fd0"/></linearGradient>
+  <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fd08c"/><stop offset="1" stop-color="#1f7a45"/></linearGradient>
+  <linearGradient id="gShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+  <linearGradient id="gBucket" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd6dc"/><stop offset=".35" stop-color="#f4f7f9"/><stop offset="1" stop-color="#9aa5ae"/></linearGradient>
+  <radialGradient id="gSpot" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+</svg>
+
+<style>
+.awn{height:30px;background:repeating-linear-gradient(90deg,var(--acc) 0 36px,light-dark(#fff7f9,#f3d9e1) 36px 72px);-webkit-mask:radial-gradient(18px at 18px 12px,#000 97%,transparent) 0 0/36px 100% repeat-x,linear-gradient(#000 0 0) top/100% 12px no-repeat;mask:radial-gradient(18px at 18px 12px,#000 97%,transparent) 0 0/36px 100% repeat-x,linear-gradient(#000 0 0) top/100% 12px no-repeat;filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}
+header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 16px 10px;max-width:1000px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;flex:1 1 220px}
+.brand svg{width:40px;height:40px;filter:drop-shadow(0 4px 8px rgba(232,51,90,.3))}
+.brand h1{font-size:clamp(22px,5vw,32px);background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{border-radius:999px;padding:6px 12px;font-weight:800;display:flex;align-items:center;gap:6px;min-height:40px;font-variant-numeric:tabular-nums}
+.pill small{font-weight:500;color:var(--mute);font-size:13px}
+#hearts{gap:3px}#hearts svg{width:18px;height:18px}
+.ib{border-radius:999px;min-width:44px;padding:0 14px;font-size:14px;font-weight:700}
+#goalw{max-width:1000px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;font-weight:500}
+#goalw .bar{flex:1 1 120px;height:10px;background:var(--soft);border-radius:9px;overflow:hidden}
+#goalbar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ffcf4d);border-radius:9px;transition:width .4s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 0 12px rgba(242,165,22,.6)}
+#goalbar.done{background:linear-gradient(90deg,var(--leaf),#5fe0a5);box-shadow:0 0 12px rgba(20,145,95,.5)}
+#goalt{font-weight:800;font-variant-numeric:tabular-nums}
+</style>
+<div class="awn"></div>
+<header>
+  <div class="brand"><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="19" fill="var(--solid)"/><g transform="scale(1.05)"><circle r="13" fill="url(#gRose)"/><path d="M-6 -2a6 6 0 1 1 6 7a4 4 0 1 1 -3-6" fill="none" stroke="#8c1022" stroke-width="2"/></g></svg><h1>ყვავილების დუქანი</h1></div>
+  <div class="pill glass"><small>დღე</small><span id="dayn">1</span></div>
+  <div class="pill glass" id="hearts"></div>
+  <div class="pill glass"><small>დრო</small><span id="clock">1:30</span></div>
+  <button class="ib glass" id="mute" aria-pressed="false">ხმა</button>
+  <button class="ib glass" id="pause">პაუზა</button>
+</header>
+<div id="goalw"><span>დღის მიზანი</span><div class="bar"><div id="goalbar"></div></div><span id="goalt">₾0 / ₾0</span><span class="np" id="nextp"></span></div>
+
+<style>
+main{max-width:1000px;margin:0 auto;padding:0 16px 28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{border-radius:28px;padding:16px;position:relative}
+#cust{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start;overflow:visible}
+#cust.in{animation:in .45s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes in{from{opacity:0;transform:translateX(30px) scale(.97)}}
+#cust.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-8px) rotate(-.5deg)}45%{transform:translateX(7px) rotate(.5deg)}70%{transform:translateX(-4px)}}
+.avw{position:relative;width:104px;height:104px}
+.avw>svg{position:absolute;inset:0;width:100%;height:100%}
+#ring{transform:rotate(-90deg);transform-origin:center}
+#ringc{transition:stroke .3s}
+#cname{font-weight:900;font-size:20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;color:#fff}
+.tag.vip{background:linear-gradient(90deg,#f2a516,#ffcf4d);color:#4a2c00}
+.tag.hurry{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+#say{color:var(--mute);font-size:15px;margin:2px 0 10px}
+#order{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:flex;align-items:center;gap:4px;background:var(--solid);border-radius:999px;padding:3px 12px 3px 4px;font-weight:700;font-size:14px;box-shadow:inset 0 0 0 2px transparent,0 1px 3px rgba(0,0,0,.06);transition:box-shadow .2s,background .2s}
+.chip svg{width:26px;height:30px}
+.chip i{width:20px;height:20px;border-radius:7px;margin:0 2px 0 4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.chip.ok{box-shadow:inset 0 0 0 2px var(--leaf);background:light-dark(#e8f8ef,#173326)}
+.chip.ok::after{content:"";width:8px;height:12px;border:solid var(--leaf);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px);margin-left:4px}
+.chip.over{box-shadow:inset 0 0 0 2px var(--acc);background:light-dark(#ffe9ee,#3a1622)}
+#bq{display:flex;flex-direction:column;align-items:center;overflow:hidden;background:radial-gradient(80% 70% at 50% 45%,light-dark(#fff,#3a1d33),transparent),var(--card)}
+#bq::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(light-dark(#f3d2dc,#2a1423),light-dark(#e8bccb,#1d0d18));border-top:1px solid var(--line);z-index:0}
+#bqsvg{width:100%;max-width:270px;height:auto;position:relative;z-index:1;filter:drop-shadow(0 12px 14px rgba(90,20,50,.22))}
+#bqsum{color:var(--mute);font-size:14px;text-align:center;min-height:21px;position:relative;z-index:1;font-weight:500}
+.pop{animation:pop .32s cubic-bezier(.2,.9,.3,1.5);transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(.1) rotate(-40deg)}}
+.toast{position:absolute;left:50%;top:0;transform:translate(-50%,-90%);background:var(--leaf);color:#fff;padding:8px 16px;border-radius:999px;font-weight:800;white-space:nowrap;opacity:0;transition:opacity .25s,transform .5s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;z-index:3;font-size:15px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.toast.on{opacity:1;transform:translate(-50%,-125%)}
+.pt{position:absolute;left:50%;top:42%;width:12px;height:16px;border-radius:60% 0 60% 0;z-index:4;pointer-events:none;animation:burst .9s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+</style>
+<main>
+  <section class="panel glass" id="cust" aria-live="polite">
+    <div class="toast" id="toast"></div>
+    <div class="avw">
+      <svg viewBox="0 0 104 104" id="ring" aria-hidden="true"><circle cx="52" cy="52" r="48" fill="none" stroke="var(--soft)" stroke-width="6"/><circle id="ringc" cx="52" cy="52" r="48" fill="none" stroke="var(--leaf)" stroke-width="6" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="0"/></svg>
+      <div id="av"></div>
+    </div>
+    <div>
+      <div id="cname">—</div>
+      <div id="say"></div>
+      <div id="order"></div>
+    </div>
+  </section>
+  <section class="panel glass" id="bq">
+    <svg id="bqsvg" viewBox="0 0 200 210" aria-label="თაიგული"></svg>
+    <div id="bqsum">თაიგული ცარიელია</div>
+  </section>
+
+<style>
+#av svg{position:absolute;inset:8px;width:88px;height:88px}
+#shelf{grid-column:1/-1;border-radius:28px;padding:14px;display:grid;gap:12px}
+#bins{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px}
+.bin{background:linear-gradient(180deg,var(--solid),var(--soft));display:flex;flex-direction:column;align-items:center;padding:8px 2px 6px;position:relative;line-height:1.25;box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 14px light-dark(rgba(150,30,70,.08),rgba(0,0,0,.3));border-radius:20px}
+.bin:hover:not(:disabled){box-shadow:0 2px 4px rgba(0,0,0,.06),0 10px 22px light-dark(rgba(150,30,70,.16),rgba(0,0,0,.45))}
+.bin svg{width:60px;height:62px}
+.bin span{font-size:13px;font-weight:700}
+.bin b{font-size:12px;color:var(--mute);font-weight:500}
+.bin em{position:absolute;top:6px;right:6px;font-style:normal;font-size:11px;font-weight:800;background:var(--ink);color:var(--solid);border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.bin.low em{background:var(--gold);color:#3a2300}
+.bin.empty em{background:var(--acc);color:#fff}
+.bin.empty b{color:var(--acc);font-weight:800}
+.row{display:flex;gap:6px;align-items:center;background:var(--soft);border-radius:18px;padding:5px}
+.row>small{color:var(--mute);font-size:13px;font-weight:700;padding:0 8px;width:72px;flex:none}
+.opt{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:transparent;font-size:14px;font-weight:700;padding:0 6px;min-height:40px;border-radius:14px}
+.opt i{width:18px;height:18px;border-radius:6px;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);flex:none}
+.opt[aria-pressed=true]{background:var(--solid);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+#acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:8px}
+#acts button{background:var(--soft);font-weight:700}
+#acts #give{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;font-weight:900;font-size:17px;box-shadow:0 8px 20px rgba(232,51,90,.35)}
+#keys{display:none;color:var(--mute);font-size:13px;text-align:center}
+@media(hover:hover) and (pointer:fine){#keys{display:block}}
+</style>
+  <section id="shelf" class="glass">
+    <div id="bins"></div>
+    <div class="row" id="wraps"><small>ქაღალდი</small></div>
+    <div class="row" id="ribs"><small>ლენტი</small></div>
+    <div id="acts">
+      <button id="undo">უკან</button>
+      <button id="clear">გასუფთავება</button>
+      <button id="give">გადაეცი</button>
+    </div>
+    <div id="keys">კლავიშები: 1–7 ყვავილები · Q W E ქაღალდი · A S D ლენტი · Enter გადაცემა · Backspace უკან · P პაუზა</div>
+  </section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:light-dark(rgba(255,235,240,.55),rgba(20,8,18,.6));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:16px;z-index:5;overflow-y:auto}
+.ov[hidden]{display:none}
+.box{background:var(--solid);border-radius:32px;padding:26px 22px;max-width:480px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(90,20,50,.3);animation:rise .4s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes rise{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.box h2{font-size:clamp(28px,7vw,38px);margin-bottom:8px;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.box p{margin:8px 0;text-align:start}
+.rules{display:grid;gap:8px;margin:14px 0;text-align:start;font-size:15px}
+.rules div{background:var(--soft);border-radius:16px;padding:10px 14px}
+.box .big{font-size:42px;font-weight:900;font-variant-numeric:tabular-nums}
+.box .main{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;font-weight:900;padding:0 32px;margin-top:14px;font-size:18px;min-height:52px;border-radius:999px;box-shadow:0 10px 24px rgba(232,51,90,.35)}
+.box>svg{width:130px;height:130px;filter:drop-shadow(0 12px 16px rgba(90,20,50,.25))}
+.upg{display:grid;gap:8px;margin:14px 0;text-align:start}
+.up{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;background:var(--soft);border-radius:18px;padding:12px 14px}
+.up b{font-size:15px}.up small{grid-column:1;color:var(--mute);font-size:13px}
+.up button{grid-row:1/3;grid-column:2;background:var(--leaf);color:#fff;font-weight:800;padding:0 16px;border-radius:999px}
+.note{background:light-dark(#fff4df,#3a2a12);border-radius:16px;padding:10px 14px;font-size:14px;text-align:start}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.step{background:var(--soft);border-radius:18px;padding:10px 6px;display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--mute);position:relative}
+.step svg{width:34px;height:34px;opacity:.55}
+.step b{font-size:20px;color:var(--ink);font-weight:900}
+.step.got{background:linear-gradient(160deg,#fff3d1,#ffd9e2);color:#6b3a4c}.step.got b{color:var(--acc)}.step.got svg{opacity:1}
+.prize{margin:14px 0 4px;border-radius:24px;padding:16px;background:linear-gradient(150deg,#ffe9a8,#ffc2d1 60%,#ffb0c4);color:#3a1226;text-align:center;position:relative;overflow:hidden;animation:rise .5s cubic-bezier(.2,.9,.3,1.2)}
+.prize::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.7),transparent 40%);pointer-events:none}
+.prize>svg{width:64px;height:64px;animation:wob 2s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-6deg) scale(1.05)}}
+.prize small{display:block;font-weight:700;opacity:.7}
+.prize .pt2{font-size:26px;font-weight:900;line-height:1.1}
+.prize .code{margin:10px auto;font:900 22px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;background:#fff;border:2px dashed #e8335a;border-radius:14px;padding:12px;user-select:all}
+.pbtn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pbtn button,.pbtn a{min-height:46px;border-radius:999px;font-weight:800;display:grid;place-items:center;text-decoration:none;font-size:14px;padding:0 10px}
+.pbtn button{background:#fff;color:#3a1226}
+.pbtn a{background:#1faa59;color:#fff}
+.np{font-size:13px;color:var(--mute);font-weight:700}
+</style>
+<div class="ov" id="start">
+  <div class="box">
+    <svg viewBox="0 0 200 210" id="logo"></svg>
+    <h2>ყვავილების დუქანი</h2>
+    <p style="text-align:center;color:var(--mute)">შეკარი ზუსტი თაიგული, სანამ მყიდველს მოთმინება ამოეწურება.</p>
+    <div class="rules">
+      <div>ყოველ დღეს აქვს შემოსავლის მიზანი. ვერ მიაღწიე — დუქანი იხურება.</div>
+      <div>მარაგი შეზღუდულია: ცარიელ ვედროზე დაჭერით შეავსებ, ოღონდ ფულად.</div>
+      <div>არასწორი თაიგული ყვავილებსაც გაკარგვინებს და გულსაც.</div>
+      <div><b style="color:var(--acc)">ჩქარობს</b> — ცოტა დრო, მეტი ფული. <b style="color:var(--gold)">VIP</b> — დიდი შეკვეთა, ორმაგი ფასი.</div>
+    </div>
+    <h3 style="margin-top:16px;font-size:18px">საჩუქრები Monoflowers-ისგან</h3>
+    <div class="track" id="track"></div>
+    <div id="myprize"></div>
+    <p id="bestl" style="color:var(--mute);text-align:center"></p>
+    <button class="main" id="go">დუქნის გაღება</button>
+  </div>
+</div>
+<div class="ov" id="shop" hidden>
+  <div class="box">
+    <h2 id="shopt">დღე 1 დასრულდა</h2>
+    <div class="big" id="shopm" style="color:var(--leaf)"></div>
+    <p id="shops" style="text-align:center;color:var(--mute)"></p>
+    <div id="shopprize"></div>
+    <div class="note" id="shopn"></div>
+    <div class="upg" id="upg"></div>
+    <button class="main" id="next">შემდეგი დღე</button>
+  </div>
+</div>
+<div class="ov" id="end" hidden>
+  <div class="box">
+    <h2 id="endt">დუქანი დაიხურა</h2>
+    <div class="big" id="endm"></div>
+    <p id="ends" style="text-align:center;color:var(--mute)"></p>
+    <div id="endprize"></div>
+    <button class="main" id="again">თავიდან დაწყება</button>
+  </div>
+</div>
+<div class="ov" id="paused" hidden>
+  <div class="box"><h2>პაუზა</h2><p style="text-align:center;color:var(--mute)">მყიდველები გელოდებიან.</p><button class="main" id="resume">გაგრძელება</button></div>
+</div>
+
+<script>
+{
+const F={
+  rose:{n:'ვარდი',p:8,c:'#e2243f',d:1},
+  tulip:{n:'ტიტა',p:5,c:'#f7b500',d:1},
+  daisy:{n:'გვირილა',p:3,c:'#f4f0fa',d:1},
+  lav:{n:'ლავანდა',p:4,c:'#8e6cc7',d:1},
+  carn:{n:'მიხაკი',p:5,c:'#f2689a',d:2},
+  sun:{n:'მზესუმზირა',p:7,c:'#f6c21c',d:3},
+  orch:{n:'ორქიდეა',p:12,c:'#c86dd7',d:4}
+};
+const W={pink:{n:'ვარდისფერი',c:'#f7b3c6'},kraft:{n:'კრაფტი',c:'#c9a274'},blue:{n:'ლურჯი',c:'#8fb3e6'}};
+const R={red:{n:'წითელი',c:'#e2243f'},white:{n:'თეთრი',c:'#ffffff'},gold:{n:'ოქროსფერი',c:'#e0a315'}};
+const U={
+  chair:{n:'მომლოდინეთა სკამი',d:'მყიდველები 30%-ით მეტხანს ელოდებიან',c:70},
+  heart:{n:'სათადარიგო გული',d:'ყოველ დღეს +1 გული',c:110},
+  bulk:{n:'საბითუმო მომწოდებელი',d:'მარაგის შევსება 40%-ით იაფია',c:60},
+  vit:{n:'ლამაზი ვიტრინა',d:'ტიპები 50%-ით იზრდება',c:90},
+  helper:{n:'თანაშემწე',d:'ქაღალდს შეკვეთის მიხედვით თავად არჩევს',c:130}
+};
+const NAMES=['ნინო','გიორგი','ბებია თამარი','ლევანი','მარიამი','დათო','ქეთი','ბაბუა შოთა','ანა','ნიკა','სალომე','ირაკლი','ელენე','საბა','ბებია ლამარა','თაკო'];
+const WHY=['დედის დაბადების დღისთვის','პირველი პაემნისთვის','მასწავლებლისთვის','იუბილეზე მივდივარ','ბოდიში უნდა მოვიხადო','უბრალოდ, სახლისთვის','მეგობარს დიპლომი აქვს','ქორწილის წლისთავია','ბებიას ვესტუმრები','ახალ ბინაში გადავიდნენ'];
+const SKIN=['#f5d0b5','#e6b08c','#c98d68','#8d5a3b'],HAIR=['#2b1b14','#6b3e1f','#d8b064','#b5462a','#1d1d1d'],SHIRT=['#1f9d6b','#4a6fd1','#f08c3a','#8a4fc2','#e8335a','#1aa3a3'],BGS=['#ffe1e8','#e3f2ff','#fff1d6','#ece3ff','#dff7ec'];
+const DAYLEN=90,START_STOCK=10,RING=301.6;
+/* საჩუქრები — აქ შეცვალე ფასდაკლება, დღეები და ნომერი */
+const SHOP='Monoflowers',WA='995592119101',WA_SHOW='+995 592 119 101';
+const PRIZES=[{days:3,pct:5},{days:5,pct:10},{days:7,pct:15}];
+const giftSvg=`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="28" width="44" height="30" rx="4" fill="#e8335a"/><rect x="6" y="20" width="52" height="12" rx="4" fill="#ff5c7c"/><rect x="28" y="20" width="8" height="38" fill="#f2a516"/><path d="M32 20q-14-16-18-6q-2 8 18 6zM32 20q14-16 18-6q2 8-18 6z" fill="#f2a516" stroke="#c98200" stroke-width="1.5"/><rect x="10" y="32" width="44" height="3" fill="rgba(0,0,0,.12)"/></svg>`;
+function savedPrize(){try{return JSON.parse(store('fshop-prize')||'null')}catch(e){return null}}
+function prizeCard(p,fresh){
+  const msg=`გამარჯობა! „ყვავილების დუქანში" მოვიგე ${p.pct}% ფასდაკლება. ჩემი კოდია: ${p.code}`;
+  return `<div class="prize">${giftSvg}<small>${fresh?'გილოცავ! მოიგე საჩუქარი':'შენი საჩუქარი'}</small><div class="pt2">${p.pct}% ფასდაკლება</div><div>${SHOP}-ის ნებისმიერ თაიგულზე</div><div class="code">${p.code}</div><div class="pbtn"><button data-copy="${p.code}">კოდის კოპირება</button><a href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp-ით გამოყენება</a></div><small style="margin-top:8px">შეკვეთისას კოდი გამოგზავნე: ${WA_SHOW}</small></div>`;
+}
+function drawTrack(){
+  const sp=savedPrize();
+  $('track').innerHTML=PRIZES.map(p=>`<div class="step ${sp&&sp.pct>=p.pct?'got':''}">${giftSvg}<b>${p.pct}%</b><span>${p.days} დღე</span></div>`).join('');
+  $('myprize').innerHTML=sp?prizeCard(sp,false):`<p style="color:var(--mute);text-align:center;font-size:14px">გაძელი ${PRIZES[0].days} დღე და მიიღე ფასდაკლების კოდი ნამდვილ თაიგულზე.</p>`;
+}
+function nextPrizeText(done){const n=PRIZES.find(p=>p.days>done);return n?`საჩუქრამდე (${n.pct}%): ${n.days-done} დღე`:'ყველა საჩუქარი მოგებულია'}
+const tierFor=d=>PRIZES.filter(p=>p.days<=d).pop();
+async function claim(done){
+  const w=tierFor(done);
+  if(!w||(G.prize&&G.prize.pct>=w.pct))return null;
+  const runId=await G.runP;
+  if(!runId)throw new Error('norun');
+  const r=await fetch('/api/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({runId,days:done})});
+  if(!r.ok)throw new Error('http '+r.status);
+  const j=await r.json();
+  if(!/^MONO\d+-[A-Z2-9]{7}$/.test(j.code))throw new Error('bad');
+  G.prize={pct:j.pct,code:j.code};
+  const sp=savedPrize();if(!sp||sp.pct<=j.pct)store('fshop-prize',JSON.stringify(G.prize));
+  return G.prize;
+}
+function showClaim(done){
+  const w=tierFor(done),box=$('shopprize');
+  if(!w||(G.prize&&G.prize.pct>=w.pct)){box.innerHTML='';return}
+  box.innerHTML='<div class="note">საჩუქარს ვამზადებ…</div>';
+  claim(done).then(p=>{if(p){box.innerHTML=prizeCard(p,true);burst();snd('buy')}}).catch(()=>{box.innerHTML=`<div class="note">საჩუქრის კოდი ვერ მივიღეთ — შეამოწმე ინტერნეტი. <button class="retry" data-retry="${done}" style="background:var(--acc);color:#fff;margin-top:6px">თავიდან ცდა</button></div>`});
+}
+
+const goalOf=d=>60+(d-1)*55+Math.max(0,d-5)*35;
+const $=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+
+let AC,muted=store('fshop-mute')==='1';
+function snd(t){
+  if(muted)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const N={add:[880],ok:[523,659,784,1047],bad:[200,150],coin:[988,1319],warn:[440,440],buy:[659,880]}[t];
+    N.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+i*.08;
+      o.type=t==='bad'?'sawtooth':'triangle';o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(t==='add'?.06:.13,s+.01);g.gain.exponentialRampToValueAtTime(.0001,s+.17);
+      o.connect(g).connect(AC.destination);o.start(s);o.stop(s+.2)});
+  }catch(e){}
+}
+
+function head(t){
+  if(t==='rose')return `<circle r="13" fill="url(#gRose)"/><path d="M-7 -1a7 7 0 1 1 7 8a5 5 0 1 1-4-7a2.5 2.5 0 1 1 3 3" fill="none" stroke="#8c1022" stroke-width="1.8" stroke-linecap="round" opacity=".8"/><ellipse cx="-4" cy="-6" rx="4" ry="2" fill="#fff" opacity=".25"/>`;
+  if(t==='tulip')return `<path d="M-11 -10q1 19 11 19q10 0 11-19l-5 6l-6-11l-6 11z" fill="url(#gTulip)"/><path d="M0 -15l-4 10q4 12 4 14" fill="none" stroke="#e07a00" stroke-width="1.2" opacity=".6"/>`;
+  if(t==='daisy')return Array.from({length:12},(_,i)=>`<ellipse rx="3.6" ry="10" transform="rotate(${i*30}) translate(0 -8)" fill="url(#gDaisy)" stroke="#d6cbe3" stroke-width=".6"/>`).join('')+`<circle r="5.5" fill="#f7c21b"/><circle r="5.5" fill="url(#gShade)"/>`;
+  if(t==='lav')return Array.from({length:8},(_,i)=>`<ellipse cx="${i%2?3:-3}" cy="${14-i*4.6}" rx="${4.2-i*.25}" ry="3.6" fill="url(#gLav)"/>`).join('');
+  if(t==='carn')return Array.from({length:14},(_,i)=>`<path d="M0 -13l3 3l-3 3l-3-3z" transform="rotate(${i*25.7})" fill="#f2689a"/>`).join('')+`<circle r="10" fill="url(#gCarn)"/><path d="M-6 -2l3 2l3-3l3 3l3-2" fill="none" stroke="#c93a72" stroke-width="1.2"/>`;
+  if(t==='sun')return Array.from({length:16},(_,i)=>`<ellipse rx="3.4" ry="9" transform="rotate(${i*22.5}) translate(0 -12)" fill="url(#gSun)"/>`).join('')+`<circle r="8.5" fill="url(#gSunC)"/>`+[[-3,-3],[2,-4],[3,2],[-2,3],[0,0]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".9" fill="#c98b3c"/>`).join('');
+  return [0,72,144,216,288].map(a=>`<ellipse rx="6.5" ry="11" transform="rotate(${a}) translate(0 -8)" fill="url(#gOrch)"/>`).join('')+`<path d="M-5 0q5 13 10 0q-5-4-10 0z" fill="#f5d33f"/><circle r="2.5" fill="#fff"/>`;
+}
+const leaf=`<path d="M0 24q-10-1-12-10q9 0 12 8" fill="url(#gLeaf)"/>`;
+const icon=t=>`<svg viewBox="-20 -22 40 58" aria-hidden="true"><path d="M0 8V34" stroke="url(#gLeaf)" stroke-width="3" stroke-linecap="round"/>${leaf}${head(t)}</svg>`;
+function binArt(t,st){
+  const n=st===0?0:st<=3?1:st<=6?2:3,pos=[[30,16],[17,24],[43,24]].slice(0,n);
+  return `<svg viewBox="0 0 60 62" aria-hidden="true">${pos.map(([x,y])=>`<path d="M30 52L${x} ${y}" stroke="url(#gLeaf)" stroke-width="2.4"/>`).join('')}${pos.map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.72)">${head(t)}</g>`).join('')}<path d="M12 40h36l-4 21h-28z" fill="url(#gBucket)"/><rect x="10" y="38" width="40" height="4" rx="2" fill="#b8c2ca"/></svg>`;
+}
+const heart=on=>`<svg viewBox="0 0 24 22"><path d="M12 21C5 15 1 11 1 7a5 5 0 0 1 11-2a5 5 0 0 1 11 2c0 4-4 8-11 14z" fill="${on?'var(--acc)':'none'}" stroke="var(--acc)" stroke-width="2" opacity="${on?1:.4}"/></svg>`;
+function bouquet(list,wrap,rib,popLast){
+  const n=list.length,sp=n?Math.min(22,140/n):0;
+  let stems='',heads='';
+  list.forEach((t,i)=>{
+    const off=i-(n-1)/2,row=i%3,x=100+off*sp,y=50+Math.abs(off)*5+row*14;
+    stems+=`<path d="M100 180Q${(100+x)/2} 130 ${x} ${y}" stroke="url(#gLeaf)" stroke-width="3" fill="none"/>`;
+    heads+=`<g transform="translate(${x} ${y}) scale(1.15)"><g class="${popLast&&i===n-1?'pop':''}">${head(t)}</g></g>`;
+  });
+  const greens=n?`<path d="M60 112q-14-30 6-44q4 24 14 44z" fill="url(#gLeaf)" opacity=".9"/><path d="M140 112q14-30-6-44q-4 24-14 44z" fill="url(#gLeaf)" opacity=".9"/>`:'';
+  let s=`<ellipse cx="100" cy="90" rx="90" ry="80" fill="url(#gSpot)"/>`+greens+stems+heads;
+  if(wrap)s+=`<path d="M32 110L168 110L114 204L86 204Z" fill="${W[wrap].c}"/><path d="M32 110L168 110L114 204L86 204Z" fill="url(#gShade)"/><path d="M32 110L100 132L168 110" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2"/><path d="M32 110q34-8 68 0q34-8 68 0" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>`;
+  else s+=`<path d="M32 110L168 110L114 204L86 204Z" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 6" opacity=".5"/>`;
+  if(rib){const c=R[rib].c;s+=`<g stroke="rgba(0,0,0,.18)" stroke-width="1"><path d="M98 174l-12 24l7-2l4 6zM102 174l12 24l-7-2l-4 6z" fill="${c}"/><path d="M100 172q-24-18-24 0q0 11 24 0zM100 172q24-18 24 0q0 11-24 0z" fill="${c}"/><circle cx="100" cy="172" r="4.5" fill="${c}"/></g><path d="M100 172q-24-18-24 0q0 11 24 0zM100 172q24-18 24 0q0 11-24 0z" fill="url(#gShade)"/>`}
+  return s;
+}
+function avatar(c){
+  const mouth=c.mood>0.5?'M34 50q8 7 16 0':c.mood>0.2?'M35 52h14':'M35 55q7-7 14 0';
+  const brows=c.mood<=0.2?'<path d="M29 31l9 3M55 31l-9 3" stroke="#2b1b14" stroke-width="2.5" stroke-linecap="round"/>':'';
+  const eyes=c.old?'<circle cx="34" cy="40" r="6" fill="rgba(255,255,255,.35)" stroke="#333" stroke-width="2"/><circle cx="50" cy="40" r="6" fill="rgba(255,255,255,.35)" stroke="#333" stroke-width="2"/><path d="M40 40h4" stroke="#333" stroke-width="2"/><circle cx="34" cy="40" r="2" fill="#222"/><circle cx="50" cy="40" r="2" fill="#222"/>':'<ellipse cx="35" cy="40" rx="2.4" ry="3" fill="#222"/><ellipse cx="49" cy="40" rx="2.4" ry="3" fill="#222"/>';
+  const extra=c.type==='vip'?'<path d="M28 14l6 8l8-11l8 11l6-8l-2 11h-24z" fill="#f2a516" stroke="#b07600" stroke-width="1"/>':c.type==='hurry'?'<path d="M66 30q6 2 4 8M70 22q6 3 3 10" stroke="#4a8fe0" stroke-width="2.2" fill="none" stroke-linecap="round"/>':'';
+  return `<svg viewBox="0 0 84 84" aria-hidden="true"><clipPath id="avc"><circle cx="42" cy="42" r="42"/></clipPath><g clip-path="url(#avc)"><rect width="84" height="84" fill="${c.bg}"/><path d="M6 96q0-34 36-34t36 34z" fill="${c.shirt}"/><path d="M6 96q0-34 36-34t36 34z" fill="url(#gShade)"/><rect x="36" y="56" width="12" height="10" fill="${c.skin}"/><circle cx="42" cy="40" r="21" fill="${c.skin}"/><circle cx="29" cy="47" r="3.5" fill="#ff8fa3" opacity=".35"/><circle cx="55" cy="47" r="3.5" fill="#ff8fa3" opacity=".35"/><path d="M20 40q0-25 22-25t22 25q-5-13-22-13t-22 13z" fill="${c.hair}"/>${eyes}${brows}<path d="${mouth}" stroke="#2b1b14" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>${extra}</svg>`;
+}
+function burst(){
+  const box=$('bq'),cols=S.bq.length?S.bq.map(k=>F[k].c):['#e8335a'];
+  for(let i=0;i<16;i++){const p=document.createElement('span'),a=Math.random()*Math.PI*2,d=70+Math.random()*90;
+    p.className='pt';p.style.background=cols[i%cols.length];p.style.setProperty('--x',Math.cos(a)*d+'px');p.style.setProperty('--y',Math.sin(a)*d-30+'px');p.style.setProperty('--r',rnd(540)+'deg');
+    box.append(p);setTimeout(()=>p.remove(),950)}
+}
+
+let G,S;
+const avail=()=>Object.keys(F).filter(k=>F[k].d<=G.day);
+const refillCost=k=>Math.max(4,Math.round(F[k].p*START_STOCK*.35*(G.up.bulk?.6:1)));
+
+function newCust(){
+  const d=G.day,r=Math.random();
+  const type=d>=3&&r<.16?'vip':d>=2&&r<.38?'hurry':'normal';
+  const av=avail().sort(()=>Math.random()-.5);
+  let kinds=1+rnd(Math.min(av.length,1+Math.ceil(d/2)));
+  if(type==='vip')kinds=Math.min(av.length,kinds+1);
+  kinds=Math.min(kinds,4);
+  const want={};let total=0;
+  av.slice(0,kinds).forEach(k=>{const q=1+rnd(2+Math.floor(d/2))+(type==='vip'?1:0);want[k]=q;total+=q});
+  const name=pick(NAMES),old=name.startsWith('ბ');
+  let max=Math.max(10,24-d*2-S.served*.3)+total*.7;
+  max*=(G.up.chair?1.3:1)*(type==='vip'?1.35:type==='hurry'?.6:1);
+  S.c={name,type,why:pick(WHY),want,total,wrap:pick(Object.keys(W)),rib:d>=2?pick(Object.keys(R)):null,max,left:max,
+    skin:pick(SKIN),hair:old?'#d0d0d0':pick(HAIR),shirt:pick(SHIRT),bg:type==='vip'?'#fff1c9':pick(BGS),old,mood:1,warned:false};
+  S.bq=[];S.wrap=G.up.helper?S.c.wrap:null;S.rib=null;
+  $('cname').innerHTML='';
+  $('cname').append(S.c.name);
+  if(type!=='normal'){const t=document.createElement('span');t.className='tag '+type;t.textContent=type==='vip'?'VIP':'ჩქარობს';$('cname').append(t)}
+  $('say').textContent=S.c.why+(type==='hurry'?' — ძალიან მეჩქარება!':'')+' მინდა:';
+  const el=$('cust');el.classList.remove('in','shake');void el.offsetWidth;el.classList.add('in');
+  drawAll();
+}
+function counts(){const o={};S.bq.forEach(t=>o[t]=(o[t]||0)+1);return o}
+function drawOrder(){
+  const h=counts(),c=S.c;
+  let s=Object.entries(c.want).map(([k,v])=>`<span class="chip ${h[k]===v?'ok':h[k]>v?'over':''}">${icon(k)}${h[k]&&h[k]!==v?h[k]+'/':''}${v} ${F[k].n}</span>`).join('');
+  const extra=Object.keys(h).filter(k=>!c.want[k]);
+  s+=`<span class="chip ${S.wrap===c.wrap?'ok':S.wrap?'over':''}"><i style="background:${W[c.wrap].c}"></i>${W[c.wrap].n} ქაღალდი</span>`;
+  if(c.rib)s+=`<span class="chip ${S.rib===c.rib?'ok':S.rib?'over':''}"><i style="background:${R[c.rib].c}"></i>${R[c.rib].n} ლენტი</span>`;
+  if(extra.length)s+=`<span class="chip over">ზედმეტი: ${extra.map(k=>F[k].n).join(', ')}</span>`;
+  $('order').innerHTML=s;
+}
+function drawBins(){
+  $('bins').innerHTML=avail().map((k,i)=>{const st=S.stock[k],f=F[k];
+    return `<button class="bin ${st===0?'empty':st<=3?'low':''}" data-f="${k}" aria-label="${f.n}, მარაგი ${st}">${binArt(k,st)}<em>${st}</em><span>${f.n}</span><b>${st===0?'შევსება ₾'+refillCost(k):'₾'+f.p}</b></button>`}).join('');
+}
+function drawHud(){
+  $('hearts').innerHTML=Array.from({length:S.maxH},(_,i)=>heart(i<S.hearts)).join('');
+  const g=goalOf(G.day);
+  $('goalt').textContent=`₾${S.earned} / ₾${g}`;
+  $('goalbar').style.width=Math.max(0,Math.min(100,S.earned/g*100))+'%';
+  $('goalbar').classList.toggle('done',S.earned>=g);
+  $('dayn').textContent=G.day;
+}
+function drawAll(popLast){
+  $('av').innerHTML=avatar(S.c);drawOrder();
+  $('bqsvg').innerHTML=bouquet(S.bq,S.wrap,S.rib,popLast);
+  const h=counts(),parts=Object.entries(h).map(([k,v])=>v+' '+F[k].n);
+  $('bqsum').textContent=parts.length||S.wrap?parts.join(', ')+(S.wrap?' · '+W[S.wrap].n:'')+(S.rib?' · '+R[S.rib].n+' ლენტი':''):'თაიგული ცარიელია';
+  document.querySelectorAll('#wraps .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.wrap));
+  document.querySelectorAll('#ribs .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===S.rib));
+  $('ribs').style.display=G.day>=2?'':'none';
+  drawBins();drawHud();
+}
+let tt;
+function toast(msg,kind){const t=$('toast');t.textContent=msg;t.style.background=kind==='bad'?'linear-gradient(90deg,var(--acc),var(--acc2))':kind==='gold'?'linear-gradient(90deg,#e09200,#f2a516)':'var(--leaf)';t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1400)}
+
+function addFlower(k){
+  if(!S?.run||!F[k]||F[k].d>G.day)return;
+  if(S.stock[k]===0){const c=refillCost(k);S.stock[k]+=START_STOCK;S.earned-=c;snd('coin');toast(`${F[k].n}: მარაგი შეივსო −₾${c}`,'gold');return drawAll()}
+  if(S.bq.length>=16)return toast('მეტი აღარ ეტევა','bad');
+  S.stock[k]--;S.bq.push(k);snd('add');drawAll(true);
+}
+function undo(){if(!S?.run)return;if(S.rib)S.rib=null;else if(S.bq.length){S.stock[S.bq.pop()]++}else S.wrap=null;drawAll()}
+function clearBq(){if(!S?.run)return;S.bq.forEach(k=>S.stock[k]++);S.bq=[];S.wrap=G.up.helper?S.c.wrap:null;S.rib=null;drawAll()}
+function lose(msg,keepFlowers){
+  if(keepFlowers)S.bq.forEach(k=>S.stock[k]++);
+  S.hearts--;S.streak=0;snd('bad');toast(msg,'bad');
+  const el=$('cust');el.classList.remove('in','shake');void el.offsetWidth;el.classList.add('shake');
+  if(S.hearts<=0)return gameOver('გულები ამოიწურა — მყიდველები გაბრაზდნენ');
+  S.c.left=1e9;setTimeout(()=>{if(S.run)newCust()},400);
+}
+function give(){
+  if(!S?.run||S.c.left>1e8)return;
+  const h=counts(),w=S.c.want;
+  const ok=S.wrap===S.c.wrap&&(S.c.rib?S.rib===S.c.rib:true)&&Object.keys({...h,...w}).every(k=>h[k]===w[k]);
+  if(!ok)return lose(S.bq.length?'არასწორი თაიგული! ყვავილები დაიკარგა':'ცარიელი თაიგული?!');
+  const mul=S.c.type==='vip'?2:S.c.type==='hurry'?1.5:1;
+  const price=Math.round((Object.entries(w).reduce((s,[k,v])=>s+F[k].p*v,0)+2+(S.c.rib?3:0))*mul);
+  const tip=Math.round(price*.45*(S.c.left/S.c.max)*(G.up.vit?1.5:1));
+  S.streak++;const bonus=S.streak>=3?(S.streak-2)*3:0;
+  S.earned+=price+tip+bonus;S.served++;
+  burst();snd('ok');toast(`+₾${price} · ტიპი ₾${tip}`+(bonus?` · სერია ×${S.streak} +₾${bonus}`:''),bonus?'gold':'');
+  newCust();
+}
+
+let last=0,raf;
+function loop(t){
+  if(!S.run)return;
+  const dt=last?Math.min(.1,(t-last)/1000):0;last=t;
+  S.time-=dt;S.c.left-=dt;
+  const f=Math.max(0,Math.min(1,S.c.left/S.c.max)),m=f>.5?1:f>.2?.4:0;
+  $('ringc').style.strokeDashoffset=RING*(1-f);
+  $('ringc').style.stroke=f>.5?'var(--leaf)':f>.2?'var(--gold)':'var(--acc)';
+  if(m!==S.c.mood){S.c.mood=m;$('av').innerHTML=avatar(S.c)}
+  if(f<.2&&!S.c.warned){S.c.warned=true;snd('warn')}
+  const s=Math.max(0,Math.ceil(S.time));$('clock').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0');
+  $('clock').style.color=s<=10?'var(--acc)':'';
+  if(S.time<=0)return endDay();
+  if(S.c.left<=0)lose(S.c.name+' ვერ დაგელოდა',true);
+  raf=requestAnimationFrame(loop);
+}
+function startDay(){
+  const maxH=3+(G.up.heart?1:0);
+  const stock={};Object.keys(F).forEach(k=>stock[k]=START_STOCK);
+  S={earned:0,hearts:maxH,maxH,served:0,streak:0,time:DAYLEN,run:true,stock,bq:[],wrap:null,rib:null};
+  ['start','shop','end','paused'].forEach(id=>$(id).hidden=true);
+  $('nextp').textContent=nextPrizeText(G.day-1);
+  last=0;newCust();raf=requestAnimationFrame(loop);
+}
+function endDay(){
+  S.run=false;
+  const g=goalOf(G.day);
+  if(S.earned<g)return gameOver(`დღის მიზანი ვერ შესრულდა: ₾${S.earned} / ₾${g}`);
+  G.bank+=S.earned;
+  snd('ok');
+  showClaim(G.day);
+  $('shopt').textContent=`დღე ${G.day} დასრულდა`;
+  $('shopm').textContent='+₾'+S.earned;
+  const nd=G.day+1,nf=Object.values(F).filter(f=>f.d===nd).map(f=>f.n);
+  $('shopn').textContent=`ხვალის მიზანი: ₾${goalOf(nd)}.`+(nf.length?` ახალი ყვავილი: ${nf.join(', ')}.`:'')+(nd===2?' მყიდველები ლენტსაც მოითხოვენ და ზოგი ჩქარობს.':'')+(nd===3?' შემოდიან VIP მყიდველები.':'');
+  drawShop();$('shop').hidden=false;
+}
+function drawShop(){
+  $('upg').innerHTML=Object.entries(U).map(([k,u])=>`<div class="up"><b>${u.n}</b><small>${u.d}</small><button data-u="${k}" ${G.up[k]||G.bank<u.c?'disabled':''}>${G.up[k]?'შეძენილია':'₾'+u.c}</button></div>`).join('');
+  $('shops').textContent=`მომსახურებული: ${S.served} · სალაროში: ₾${G.bank}`;
+}
+function gameOver(why){
+  S.run=false;cancelAnimationFrame(raf);
+  const days=G.day-1,best=+store('fshop-bestday')||0,bestM=+store('fshop-best')||0,tot=G.bank+Math.max(0,S.earned);
+  if(days>best)store('fshop-bestday',days);if(tot>bestM)store('fshop-best',tot);
+  $('endm').textContent=`${days} დღე · ₾${tot}`;
+  $('ends').textContent=why+'. '+(days>best?'ახალი რეკორდია!':`რეკორდი: ${best} დღე`);
+  const sp=G.prize||savedPrize();
+  $('endprize').innerHTML=sp?prizeCard(sp,!!G.prize):`<div class="note">${giftSvg.replace('<svg','<svg style="width:28px;height:28px;vertical-align:middle;margin-right:6px"')}${SHOP}-ის ${PRIZES[0].pct}% ფასდაკლებამდე ${PRIZES[0].days-days} დღე გაკლდა. სცადე კიდევ!</div>`;
+  $('end').hidden=false;
+}
+function newGame(){
+  G={day:1,bank:0,up:{},prize:null};
+  G.runP=fetch('/api/run',{method:'POST'}).then(r=>r.ok?r.json():null).then(j=>j&&j.runId).catch(()=>null);
+  startDay();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-retry]');if(b)showClaim(+b.dataset.retry)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const c=b.dataset.copy;
+  const ok=()=>{b.textContent='დაკოპირდა';setTimeout(()=>b.textContent='კოდის კოპირება',1500)};
+  try{navigator.clipboard.writeText(c).then(ok,()=>{b.textContent='მონიშნე კოდი ხელით'})}catch(err){b.textContent='მონიშნე კოდი ხელით'}});
+function pause(){if(!S?.run)return;S.run=false;cancelAnimationFrame(raf);$('paused').hidden=false}
+function resume(){$('paused').hidden=true;S.run=true;last=0;raf=requestAnimationFrame(loop)}
+
+$('wraps').insertAdjacentHTML('beforeend',Object.entries(W).map(([k,w])=>`<button class="opt" data-w="${k}" aria-pressed="false"><i style="background:${w.c}"></i>${w.n}</button>`).join(''));
+$('ribs').insertAdjacentHTML('beforeend',Object.entries(R).map(([k,r])=>`<button class="opt" data-r="${k}" aria-pressed="false"><i style="background:${r.c}"></i>${r.n}</button>`).join(''));
+$('bins').addEventListener('click',e=>{const b=e.target.closest('.bin');if(b)addFlower(b.dataset.f)});
+$('wraps').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&S?.run){S.wrap=b.dataset.w;snd('add');drawAll()}});
+$('ribs').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&S?.run){S.rib=b.dataset.r;snd('add');drawAll()}});
+$('upg').addEventListener('click',e=>{const b=e.target.closest('button[data-u]');if(!b)return;const u=U[b.dataset.u];if(G.bank<u.c||G.up[b.dataset.u])return;G.bank-=u.c;G.up[b.dataset.u]=1;snd('buy');drawShop()});
+$('undo').onclick=undo;$('clear').onclick=clearBq;$('give').onclick=give;
+$('go').onclick=newGame;$('again').onclick=newGame;
+$('next').onclick=()=>{G.day++;startDay()};
+$('pause').onclick=pause;$('resume').onclick=resume;
+const setMute=()=>{$('mute').textContent=muted?'უხმოდ':'ხმა';$('mute').setAttribute('aria-pressed',muted)};
+$('mute').onclick=()=>{muted=!muted;store('fshop-mute',muted?'1':'0');setMute()};setMute();
+document.addEventListener('keydown',e=>{
+  if(e.key==='p'||e.key==='P'||e.key==='Escape'){if(!$('paused').hidden)resume();else pause();return}
+  if(!S?.run)return;
+  const k=e.key.toLowerCase(),av=avail();
+  if(/^[1-7]$/.test(k)&&av[+k-1])addFlower(av[+k-1]);
+  else if(k.length===1&&'qwe'.includes(k)){S.wrap=Object.keys(W)['qwe'.indexOf(k)];drawAll()}
+  else if(k.length===1&&'asd'.includes(k)&&G.day>=2){S.rib=Object.keys(R)['asd'.indexOf(k)];drawAll()}
+  else if(e.key==='Enter'){e.preventDefault();give()}
+  else if(e.key==='Backspace'){e.preventDefault();undo()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+$('logo').innerHTML=bouquet(['tulip','rose','orch','daisy','rose','sun','lav'],'pink','gold');
+$('bqsvg').innerHTML=bouquet([],null,null);
+$('av').innerHTML=avatar({skin:SKIN[0],hair:HAIR[1],shirt:SHIRT[0],bg:BGS[0],mood:1,type:'normal'});
+$('hearts').innerHTML=[0,1,2].map(()=>heart(1)).join('');
+const bd=+store('fshop-bestday')||0;if(bd)$('bestl').textContent=`შენი რეკორდი: ${bd} დღე`;
+$('goalt').textContent=`₾0 / ₾${goalOf(1)}`;
+drawTrack();
+}
+</script>
+</body>
+</html>
